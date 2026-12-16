@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053",
-      "source": {
-        "revision": "0a766db94904fc73e25405a5eb8bbb4379c64212",
-        "path": "README.md",
-        "sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
-        "authors": [
-          "Vance Faber",
-          "László Lovász",
-          "Paul Erdős"
-        ],
-        "locator": "Part I, “Problems on Set Systems,” item 2, the set-coloring and graph formulations on p. 2 of the Rényi Institute PDF.",
-        "prior_credit": "Vance Faber, László Lovász, and Paul Erdős posed the conjecture in September 1972, as recalled by Erdős in 1978 and 1981. Erdős printed the set-coloring formulation in the cited 1975 and 1976 proceedings. Kang, Kelly, Kühn, Methuku, and Osthus establish the sufficiently large order case."
-      },
       "reading": {
         "en": {
           "statement": "Can the union $\\bigcup_{k=1}^{n} A_k$ always be colored with $n$ colors so that every color occurs in every $A_k$?\n\nEquivalently, let $G$ be the union of the $n$ copies of $K_n$ on the vertex sets $A_1,\\ldots,A_n$. The copies are pairwise edge-disjoint, although they may share vertices. Must the chromatic number $\\chi(G)$ equal $n$? The chromatic number is the least number of colors in a proper vertex coloring, where adjacent vertices have different colors. Each copy has $n$ vertices, so a proper coloring with $n$ colors uses all $n$ colors in each copy.",
@@ -37,7 +23,45 @@
           "title": "埃尔德什–费伯–洛瓦兹猜想",
           "value": "把集合的交集条件与完全图并的色数联系起来，并固定适用于每个阶数的完整猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 为 0 时 Fin 0 无索引，cover 强制 V 为空并给出零色。n 为 1 时唯一集合是单点，并图需一色。",
+        "correspondence": {
+          "conclusion": "对每个配置，C.graph.chromaticNumber = n。每个 n 阶团要求至少 n 色，故成立方向与能用 n 色给并集着色等价。",
+          "correspondence": "同团各点的颜色两两不同，当且仅当任一 n 元集合在 n 色调色板中用遍全色。并图的正当着色逐团恰满足此条件。",
+          "definitions": "Fin n 编号 n 个集合，Finset 记录团的有限顶点集，cover 和 Adj 分别给出并图的顶点和边。",
+          "hypotheses": "每个集合恰有 n 个元素，任意两个不同索引的集合交集基数至多一。完全图版本因而逐对边不交，允许共享单个顶点。",
+          "reviewer": "site-review-utDO_UaKIsRzW3k2725kfbklYFL6dMhAa-WBwDs3gDs",
+          "scope": "目标覆盖原题的所有正整数，并包含同样成立的零阶空图。1975 年后续的任意集合数与有限几何问题、1981 年后续的一般图极值问题各自有独立范围。",
+          "source_statement": "1975 年印刷第 191 页第 X 问、1981 年 Rényi PDF 第 2 页第 I 节第 2 问的集合首问，以及同一 1981 年题目的等价完全图改写。"
+        },
+        "dependencies": "冻结目标依赖 Mathlib，图定义与固定 Formal Conjectures 提交中的 EFLConfig 一致。源码核读与同版 KaTeX 检查已完成，目标准入由服务端与题仓 CI 验证。",
+        "domains": "V 是覆盖在有限个 Finset 下的顶点类型，因而必然有限。任意有限顶点集都可重编号为有限类型，保留集合基数、邻接和色数。",
+        "evidence": {
+          "audit_sha256": "91dbe285d1d426d940b926c4d906295adfca5699d33644249c6504692beb54a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c01e6acecb59d251f2987846f77471bbddc54f385d21e7d14740f72db03a588c"
+        },
+        "nonvacuity": "对每个 n 可在 V = Fin n × Fin n 上固定第一坐标构造 n 个两两不交的 n 元集合。n 为 0 时该 V 为空，覆盖自然成立。",
+        "preparer": "site-publication-0a766db94904fc73e25405a5eb8bbb4379c64212",
+        "reviewer": "site-review-utDO_UaKIsRzW3k2725kfbklYFL6dMhAa-WBwDs3gDs",
+        "source_sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
+        "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053"
+      },
+      "source": {
+        "authors": [
+          "Vance Faber",
+          "László Lovász",
+          "Paul Erdős"
+        ],
+        "locator": "Part I, “Problems on Set Systems,” item 2, the set-coloring and graph formulations on p. 2 of the Rényi Institute PDF.",
+        "path": "README.md",
+        "prior_credit": "Vance Faber, László Lovász, and Paul Erdős posed the conjecture in September 1972, as recalled by Erdős in 1978 and 1981. Erdős printed the set-coloring formulation in the cited 1975 and 1976 proceedings. Kang, Kelly, Kühn, Methuku, and Osthus establish the sufficiently large order case.",
+        "revision": "0a766db94904fc73e25405a5eb8bbb4379c64212",
+        "sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba"
+      },
+      "state": "ready",
+      "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053"
     }
   }
 }
