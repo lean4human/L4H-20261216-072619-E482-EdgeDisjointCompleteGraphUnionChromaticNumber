@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053",
       "source": {
-        "revision": "ea9c78ec9bb6eaa0427571ee6d2dc9f02417df94",
+        "revision": "0a766db94904fc73e25405a5eb8bbb4379c64212",
         "path": "README.md",
-        "sha256": "c41f129fc014780a33e8f9ddb4063ac8ae8598c09b2a3616f582f9027cbb2f16",
+        "sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
         "authors": [
           "Vance Faber",
           "László Lovász",
