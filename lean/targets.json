@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-072619-E482-EdgeDisjointCompleteGraphUnionChromaticNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053",
+      "source": {
+        "revision": "ea9c78ec9bb6eaa0427571ee6d2dc9f02417df94",
+        "path": "README.md",
+        "sha256": "c41f129fc014780a33e8f9ddb4063ac8ae8598c09b2a3616f582f9027cbb2f16",
+        "authors": [
+          "Vance Faber",
+          "László Lovász",
+          "Paul Erdős"
+        ],
+        "locator": "Part I, “Problems on Set Systems,” item 2, the set-coloring and graph formulations on p. 2 of the Rényi Institute PDF.",
+        "prior_credit": "Vance Faber, László Lovász, and Paul Erdős posed the conjecture in September 1972, as recalled by Erdős in 1978 and 1981. Erdős printed the set-coloring formulation in the cited 1975 and 1976 proceedings. Kang, Kelly, Kühn, Methuku, and Osthus establish the sufficiently large order case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the union $\\bigcup_{k=1}^{n} A_k$ always be colored with $n$ colors so that every color occurs in every $A_k$?\n\nEquivalently, let $G$ be the union of the $n$ copies of $K_n$ on the vertex sets $A_1,\\ldots,A_n$. The copies are pairwise edge-disjoint, although they may share vertices. Must the chromatic number $\\chi(G)$ equal $n$? The chromatic number is the least number of colors in a proper vertex coloring, where adjacent vertices have different colors. Each copy has $n$ vertices, so a proper coloring with $n$ colors uses all $n$ colors in each copy.",
+          "title": "Erdős–Faber–Lovász conjecture",
+          "value": "Fixes the exact relation between the intersection condition on the sets and the chromatic number of their union of complete graphs, for every order."
+        },
+        "zh": {
+          "statement": "是否总能用 $n$ 种颜色给并集 $\\bigcup_{k=1}^{n} A_k$ 的元素着色，使每种颜色都在每个 $A_k$ 中出现？\n\n等价地，令 $G$ 为分别以 $A_1,\\ldots,A_n$ 为顶点集的 $n$ 个完全图 $K_n$ 的并。任意两个完全图的边集不交，但可以有公共顶点。$G$ 的色数 $\\chi(G)$ 是否一定等于 $n$？色数是使相邻顶点颜色不同所需的最少颜色数。每个完全图有 $n$ 个顶点，所以用 $n$ 种颜色作合法的顶点着色时，每个完全图都会用到全部颜色。",
+          "title": "埃尔德什–费伯–洛瓦兹猜想",
+          "value": "把集合的交集条件与完全图并的色数联系起来，并固定适用于每个阶数的完整猜想。"
+        }
+      }
+    }
+  }
 }
