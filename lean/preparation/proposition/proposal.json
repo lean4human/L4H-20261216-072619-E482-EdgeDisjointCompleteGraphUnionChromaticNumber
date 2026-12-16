@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_1,\\ldots,A_n$ be finite sets with $|A_k|=n$ for each $k$",
+      "id": "family-size",
+      "lean_fragment": "A : Fin n → Finset V\n  card_eq : ∀ i, (A i).card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且任意 $i\\ne j$ 都有 $|A_i\\cap A_j|\\le 1$。",
+      "id": "pairwise-intersection",
+      "lean_fragment": "inter_le : ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $G$ are exactly the elements of the union.",
+      "id": "union-vertices",
+      "lean_fragment": "A : Fin n → Finset V\n  card_eq : ∀ i, (A i).card = n\n  inter_le : ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1\n  cover : ∀ v, ∃ i, v ∈ A i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个不同顶点相邻，当且仅当它们同属某个 $A_k$。",
+      "id": "union-adjacency",
+      "lean_fragment": "Adj u v := u ≠ v ∧ ∃ i, u ∈ C.A i ∧ v ∈ C.A i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the chromatic number $\\chi(G)$ equal $n$?",
+      "id": "all-orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n), C.graph.chromaticNumber = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a766db94904fc73e25405a5eb8bbb4379c64212",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the exact chromatic-number statement for every finite order. The set formulation describes the same coloring condition on the union.",
+      "credit": "Vance Faber, László Lovász, and Paul Erdős posed the conjecture in Boulder in September 1972. Erdős published the set version in 1975 and gave both versions in 1981. Kang, Kelly, Kühn, Methuku, and Osthus proved the case of sufficiently large orders.",
+      "motivation": "A vertex may belong to several cliques. Its single color has to fit a common palette that uses every color in every clique.",
+      "statement": "Can the union $\\bigcup_{k=1}^{n} A_k$ always be colored with $n$ colors so that every color occurs in every $A_k$?\n\nEquivalently, let $G$ be the union of the $n$ copies of $K_n$ on the vertex sets $A_1,\\ldots,A_n$. The copies are pairwise edge-disjoint, although they may share vertices. Must the chromatic number $\\chi(G)$ equal $n$? The chromatic number is the least number of colors in a proper vertex coloring, where adjacent vertices have different colors. Each copy has $n$ vertices, so a proper coloring with $n$ colors uses all $n$ colors in each copy.",
+      "title": "Erdős–Faber–Lovász conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定任意有限阶数下并图色数恰等于阶数的命题。集合题面用各集合都见到全色来表达同一个着色条件。",
+      "credit": "万斯·费伯、拉斯洛·洛瓦兹和保罗·埃尔德什于 1972 年 9 月在博尔德共同提出猜想。埃尔德什于 1975 年刊出集合表述，于 1981 年给出两种表述。Kang、Kelly、Kühn、Methuku 和 Osthus 证明了充分大阶数的情形。",
+      "motivation": "同一个顶点可能属于多个完全图。给它选定的颜色必须与每个完全图共用同一套颜色，并使每个完全图都用遍这些颜色。",
+      "statement": "是否总能用 $n$ 种颜色给并集 $\\bigcup_{k=1}^{n} A_k$ 的元素着色，使每种颜色都在每个 $A_k$ 中出现？\n\n等价地，令 $G$ 为分别以 $A_1,\\ldots,A_n$ 为顶点集的 $n$ 个完全图 $K_n$ 的并。任意两个完全图的边集不交，但可以有公共顶点。$G$ 的色数 $\\chi(G)$ 是否一定等于 $n$？色数是使相邻顶点颜色不同所需的最少颜色数。每个完全图有 $n$ 个顶点，所以用 $n$ 种颜色作合法的顶点着色时，每个完全图都会用到全部颜色。",
+      "title": "埃尔德什–费伯–洛瓦兹猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-072619-E482-EdgeDisjointCompleteGraphUnionChromaticNumber",
+  "review_scope": {
+    "boundary_cases": "n 为 0 时 Fin 0 无索引，cover 强制 V 为空并给出零色。n 为 1 时唯一集合是单点，并图需一色。",
+    "correspondence": {
+      "conclusion": "对每个配置，C.graph.chromaticNumber = n。每个 n 阶团要求至少 n 色，故成立方向与能用 n 色给并集着色等价。",
+      "correspondence": "同团各点的颜色两两不同，当且仅当任一 n 元集合在 n 色调色板中用遍全色。并图的正当着色逐团恰满足此条件。",
+      "definitions": "Fin n 编号 n 个集合，Finset 记录团的有限顶点集，cover 和 Adj 分别给出并图的顶点和边。",
+      "hypotheses": "每个集合恰有 n 个元素，任意两个不同索引的集合交集基数至多一。完全图版本因而逐对边不交，允许共享单个顶点。",
+      "reviewer": "site-review-utDO_UaKIsRzW3k2725kfbklYFL6dMhAa-WBwDs3gDs",
+      "scope": "目标覆盖原题的所有正整数，并包含同样成立的零阶空图。1975 年后续的任意集合数与有限几何问题、1981 年后续的一般图极值问题各自有独立范围。",
+      "source_statement": "1975 年印刷第 191 页第 X 问、1981 年 Rényi PDF 第 2 页第 I 节第 2 问的集合首问，以及同一 1981 年题目的等价完全图改写。"
+    },
+    "dependencies": "冻结目标依赖 Mathlib，图定义与固定 Formal Conjectures 提交中的 EFLConfig 一致。源码核读与同版 KaTeX 检查已完成，目标准入由服务端与题仓 CI 验证。",
+    "domains": "V 是覆盖在有限个 Finset 下的顶点类型，因而必然有限。任意有限顶点集都可重编号为有限类型，保留集合基数、邻接和色数。",
+    "nonvacuity": "对每个 n 可在 V = Fin n × Fin n 上固定第一坐标构造 n 个两两不交的 n 元集合。n 为 0 时该 V 为空，覆盖自然成立。",
+    "preparer": "site-publication-0a766db94904fc73e25405a5eb8bbb4379c64212",
+    "reviewer": "site-review-utDO_UaKIsRzW3k2725kfbklYFL6dMhAa-WBwDs3gDs",
+    "source_sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
+    "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vance Faber",
+      "László Lovász",
+      "Paul Erdős"
+    ],
+    "locator": "Part I, “Problems on Set Systems,” item 2, the set-coloring and graph formulations on p. 2 of the Rényi Institute PDF.",
+    "path": "README.md",
+    "prior_credit": "Vance Faber, László Lovász, and Paul Erdős posed the conjecture in September 1972, as recalled by Erdős in 1978 and 1981. Erdős printed the set-coloring formulation in the cited 1975 and 1976 proceedings. Kang, Kelly, Kühn, Methuku, and Osthus establish the sufficiently large order case.",
+    "revision": "0a766db94904fc73e25405a5eb8bbb4379c64212",
+    "sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba"
+  },
+  "source_digest": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
+  "sources": {
+    "README.md": {
+      "sha256": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nAdapted from FormalConjectures/ErdosProblems/19.lean at commit\n9bc65daced6ad17f08f3fada894af359ce75c38b of Formal Conjectures.\n-/\n\nopen scoped Classical in\n/-- The vertex sets of the cliques, indexed by `Fin n`, cover `V`. -/\nstructure Erdos19.EFLConfig (V : Type) (n : ℕ) where\n  A : Fin n → Finset V\n  card_eq : ∀ i, (A i).card = n\n  inter_le : ∀ i j, i ≠ j → (A i ∩ A j).card ≤ 1\n  cover : ∀ v, ∃ i, v ∈ A i\n\n/-- Distinct vertices are adjacent exactly when they belong to a common clique. -/\ndef Erdos19.EFLConfig.graph {V : Type} {n : ℕ} (C : Erdos19.EFLConfig V n) : SimpleGraph V where\n  Adj u v := u ≠ v ∧ ∃ i, u ∈ C.A i ∧ v ∈ C.A i\n  symm := ⟨fun _ _ ⟨h, i, hu, hv⟩ => ⟨h.symm, i, hv, hu⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The Erdős–Faber–Lovász conjecture for every order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n), C.graph.chromaticNumber = n\n",
+    "state": "preparing",
+    "target_digest": "30d0a361d576680cbdd8940becb559887753275d6c8bf90acf7dac6274f7a053"
+  },
+  "target_id": "proposition"
+}

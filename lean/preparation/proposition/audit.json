@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为 0 时索引类型为空，n 为 1 时恰有一个单点集合。",
+      "clause": "family-size",
+      "conclusion": "每个 A i 支持一个 n 阶完全图，图着色的 n 色要求由此确定。",
+      "definitions": "每个 A i 是 V 上的 Finset，无重复元素，其 card 是集合的有限基数。",
+      "dependencies": "这两项使用 Mathlib 的 Fin 和 Finset，图着色语义由后续定义提供。",
+      "hypotheses": "索引个数与每个集合的基数均为 n，原文以同一个参数规定这两项。",
+      "nonvacuity": "对任一 n，可取以第一个坐标作为索引的 Fin n × Fin n 各行。",
+      "quantifiers": "任取自然数 n，Fin n 恰给出 n 个索引，card_eq 遍历每个索引。",
+      "scope_and_credit": "1975 年第 X 问与 1981 年第 2 问首段均使用 n 个 n 元集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为 0 或 1 时没有不同索引对，任意两团的一般条件仍保持原义。",
+      "clause": "pairwise-intersection",
+      "conclusion": "逐对交集至多一个顶点正好实现 1981 年团并表述的逐对限制。",
+      "definitions": "Finset 交集只含同时属于两集合的顶点，card 数其中的不同顶点。",
+      "dependencies": "交集采用 Mathlib 的 Finset 运算，Classical 提供定义中使用的判定实例。",
+      "hypotheses": "允许交集为空或单点。共享两个不同顶点即在两个完全图中产生同一条边。",
+      "nonvacuity": "不交的 n 个 n 元集合对每个 n 可构造，交于单点的两个团也符合限制。",
+      "quantifiers": "不同索引的每一有序对都受约束，交集对称性给出与原页只写 i<j 的同一条件。",
+      "scope_and_credit": "1975 年第 X 问和 1981 年第 2 问给出相同的两两交集上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有集合时 cover 强制 V 为空。有一个单点集合时 V 恰有一个顶点。",
+      "clause": "union-vertices",
+      "conclusion": "所得图恰在原题规定的顶点集上求色数，所有配置的顶点类型必然有限。",
+      "definitions": "各 A i 已经是 V 的有限子集，cover 保证 V 恰好为这些集合的并。",
+      "dependencies": "Finset 的类型参数给出子集关系，有限索引和有限集合合起来保证并集有限。",
+      "hypotheses": "可以取原文的并集为顶点类型，原文的环境集合只用来指定其中的元素。",
+      "nonvacuity": "逐行取 Fin n × Fin n 中的顶点得到覆盖见证，n 为 0 时该类型为空。",
+      "quantifiers": "cover 遍历 V 的每个顶点，并为该顶点要求至少一个索引见证。",
+      "scope_and_credit": "两张原页都给并集中的元素着色，1981 年的完全图并具有同一顶点集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空图和单点图均无边。两团仅共享一个顶点时，该共同顶点在两团中颜色一致。",
+      "clause": "union-adjacency",
+      "conclusion": "存在共同集合正好描述并图中出现的边，故合法顶点着色等价于每团颜色两两不同。",
+      "definitions": "邻接需要两顶点不同且同属某团，交换两者保持邻接，同一点不与自己邻接。",
+      "dependencies": "Mathlib 的 SimpleGraph 承载邻接关系，symm 与 loopless 分别给出对称性和无自环性质。",
+      "hypotheses": "每个 A i 在其顶点之间给出所有完全图边，覆盖与相交条件由配置指定。",
+      "nonvacuity": "以互不相交的各行作团时，同一行内不同顶点相邻，跨行的顶点互不相邻。",
+      "quantifiers": "定义作用于 V 的任意两个顶点，对包含两者的团索引作存在量化。",
+      "scope_and_credit": "1981 年第 2 问图论改写明确要求完全图的并，冻结稿逐边照此定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结双语稿显式给出 n 为 0 的空图色数零。n 为 1 时单点图色数为一。",
+      "clause": "all-orders",
+      "conclusion": "合法 n 色着色在每个 n 阶团内恰用全色。n 为正时任一团强制至少 n 色，故等式等价于原问。",
+      "definitions": "目标调用并图的 SimpleGraph.chromaticNumber，比较该图的顶点色数与 n。",
+      "dependencies": "数学对应使用有限团内不可重复着色及有限同基数集合间单射为满射。Lean 目标使用 Mathlib。",
+      "hypotheses": "全称量词中的配置携带每团规模、两两相交上界和并集覆盖三项条件。",
+      "nonvacuity": "不交的 n 个 n 阶团给出任意正阶的实际例子，共享顶点的配置亦在量词内。",
+      "quantifiers": "Lean 对一切自然数 n 和任意顶点类型上满足条件的配置全称量化，无大阶阈值。",
+      "scope_and_credit": "三位发起人的全阶猜想是所录命题。Kang 等人的定理 1.1 给出充分大阶数的部分结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c01e6acecb59d251f2987846f77471bbddc54f385d21e7d14740f72db03a588c",
+  "repository": "lean4human/L4H-20261216-072619-E482-EdgeDisjointCompleteGraphUnionChromaticNumber",
+  "reviewer_operation": "site-review-utDO_UaKIsRzW3k2725kfbklYFL6dMhAa-WBwDs3gDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐页核读了 1975 年印刷第 191 页第 X 问和 1981 年 Rényi 存档 PDF 第 2 页第 2 问。原页给出的集合数、集合大小、两两相交、并集着色条件和完全图并色数，均在冻结双语正文与 Lean 中对应。色数下界由任一 n 阶团给出，零阶由覆盖条件化为空图。1978 与 1981 年的叙述支持三位发起人及 1972 年 9 月的归属。管理回读在 1981 年引文附历史归属与 original-conjecture。大阶定理的普通引文准确保留其充分大阶数范围。",
+  "source_digest": "455e49d96e8406a2ad6038cdb34a406df0deb2a0c850c5eca43ef50e871873ba",
+  "target_id": "proposition"
+}
